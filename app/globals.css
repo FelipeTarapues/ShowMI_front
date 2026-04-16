@@ -1,0 +1,34 @@
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg-primary: #0D0D14;
+    --bg-surface: #1A1A27;
+    --bg-navbar: #111118;
+    --bg-input: #12121C;
+    --bg-social: #1C1C2E;
+    --border: #2A2A3D;
+    --border-input: #2E2E45;
+    --purple: #7B2FFF;
+    --purple-hover: #6520E0;
+    --purple-light: #A855F7;
+    --purple-logo: #5B21B6;
+    --text-primary: #FFFFFF;
+    --text-muted: #8B8BA0;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1;
+  }

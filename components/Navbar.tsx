@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useAuth } from './AuthProvider'
 
 const authRoutes = ['/login', '/register']
 const navLinks = [
@@ -13,6 +14,7 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname()
   const isAuthPage = authRoutes.includes(pathname)
+  const { user, loading, logout } = useAuth()
 
   return (
     <header style={{
@@ -27,7 +29,7 @@ export default function Navbar() {
       top: 0,
       zIndex: 50,
     }}>
-      <Link href="/home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <Link href="/home" aria-label="ShowMI, ir al inicio" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
         <div style={{
           width: '28px', height: '28px',
           backgroundColor: 'var(--purple-logo)',
@@ -42,9 +44,13 @@ export default function Navbar() {
       </Link>
 
       {!isAuthPage && (
-        <nav style={{ display: 'flex', gap: '4px' }}>
+        <nav aria-label="Navegación principal" style={{ display: 'flex', gap: '4px' }}>
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} style={{
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname === link.href ? 'page' : undefined}
+              style={{
               color: pathname === link.href ? 'var(--text-primary)' : 'var(--text-muted)',
               textDecoration: 'none',
               fontSize: '14px',
@@ -52,24 +58,85 @@ export default function Navbar() {
               padding: '6px 12px',
               borderRadius: '6px',
               borderBottom: pathname === link.href ? '2px solid var(--purple)' : '2px solid transparent',
-            }}>
+            }}
+            >
               {link.label}
             </Link>
           ))}
         </nav>
       )}
 
-      <div style={{
-        width: '34px', height: '34px',
-        borderRadius: '50%',
-        backgroundColor: 'var(--bg-social)',
-        border: '1px solid var(--border-input)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        cursor: 'pointer',
-      }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--text-muted)">
-          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-        </svg>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {!isAuthPage && !loading && !user && (
+          <>
+            <Link
+              href="/login"
+              style={{
+                color: 'var(--text-muted)',
+                textDecoration: 'none',
+                fontSize: '13px',
+                fontWeight: 500,
+              }}
+            >
+              Entrar
+            </Link>
+            <Link
+              href="/register"
+              style={{
+                backgroundColor: 'var(--purple)',
+                color: '#fff',
+                textDecoration: 'none',
+                fontSize: '13px',
+                fontWeight: 600,
+                padding: '6px 14px',
+                borderRadius: '6px',
+              }}
+            >
+              Registrarse
+            </Link>
+          </>
+        )}
+
+        {!isAuthPage && !loading && user && (
+          <>
+            <span style={{
+              color: 'var(--text-primary)',
+              fontSize: '13px',
+              fontWeight: 600,
+            }}>
+              @{user.username}
+            </span>
+            <button
+              type="button"
+              onClick={logout}
+              style={{
+                background: 'transparent',
+                border: '1px solid var(--border)',
+                color: 'var(--text-muted)',
+                fontSize: '12px',
+                padding: '5px 10px',
+                borderRadius: '6px',
+                cursor: 'pointer',
+              }}
+            >
+              Salir
+            </button>
+          </>
+        )}
+
+        {isAuthPage && (
+          <Link
+            href="/home"
+            style={{
+              color: 'var(--purple-light)',
+              textDecoration: 'none',
+              fontSize: '13px',
+              fontWeight: 600,
+            }}
+          >
+            Explorar sin cuenta →
+          </Link>
+        )}
       </div>
     </header>
   )
